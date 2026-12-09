@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BTC Paper-Trading Bot</title>
+<style>
+  :root { --bg:#fff; --fg:#111; --muted:#666; --line:#e5e7eb; --accent:#2563eb; --buy:#16a34a; --sell:#dc2626; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#0f1115; --fg:#e8e8e8; --muted:#9aa0a6; --line:#2a2e35; --accent:#60a5fa; --buy:#4ade80; --sell:#f87171; } }
+  body { margin:0; background:var(--bg); color:var(--fg); font:15px/1.5 -apple-system, system-ui, sans-serif; }
+  main { max-width:960px; margin:0 auto; padding:24px 16px 48px; }
+  h1 { font-size:22px; margin:0 0 4px; }
+  p.sub { color:var(--muted); margin:0 0 20px; }
+  button { background:var(--accent); color:#fff; border:0; border-radius:8px; padding:12px 22px; font-size:16px; cursor:pointer; }
+  button:disabled { opacity:.6; cursor:wait; }
+  .verdict { font-size:20px; font-weight:600; margin:20px 0 8px; }
+  .pass { color:var(--buy); } .fail { color:var(--sell); }
+  .kpis { display:grid; grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)); gap:10px; margin:12px 0 20px; }
+  .kpi { border:1px solid var(--line); border-radius:8px; padding:10px 12px; }
+  .kpi b { display:block; font-size:18px; } .kpi span { color:var(--muted); font-size:13px; }
+  svg { width:100%; height:auto; border:1px solid var(--line); border-radius:8px; }
+  .tbl { overflow-x:auto; margin-top:20px; }
+  table { border-collapse:collapse; width:100%; font-size:13px; font-variant-numeric:tabular-nums; }
+  th, td { padding:6px 8px; border-bottom:1px solid var(--line); text-align:right; white-space:nowrap; }
+  th:nth-child(2), td:nth-child(2), th:nth-child(4), td:nth-child(4) { text-align:left; }
+  .rules { color:var(--muted); font-size:13px; margin-top:24px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>BTC paper-trading bot</h1>
+  <p class="sub">Replays the last 24 hours of BTC/USDT 1-minute candles from Binance's public API with $10,000 of paper money. Same rules as <code>run.py</code>.</p>
+  <button id="go">Run on the latest 24 hours</button>
+  <div id="out"></div>
+  <p class="rules">Buy when the last closed candle is 1.5 standard deviations below its 10-minute average. Sell at +0.4%, −1.5% or after 3 hours. First 5 trades use 1% of cash. Once 5 trades are done and selling would leave the balance above $10,000.10, sell and stop for the day. Fills at the next candle's open, 0.1% fee per buy and sell.</p>
+</main>
+<script>
+// Must match strategy.py
+const N = 10, Z = 1.5, TP = 0.004, SL = 0.015, HOLD = 180, PROBE = 0.01, MIN_TRADES = 5, LOCK = 0.1, FEE = 0.001, WARMUP = 60;
+
+async function fetchCandles(startMs, endMs) {
+  const out = [];
+  let cursor = startMs;
+  while (cursor < endMs) {
+    const url = `https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=1m&startTime=${cursor}&endTime=${endMs - 1}&limit=1000`;
+    const rows = await (await fetch(url)).json();
+    if (!rows.length) break;
+    for (const k of rows) out.push({ t: k[0], o: +k[1], h: +k[2], l: +k[3], c: +k[4], close_t: k[6] });
+    cursor = rows[rows.length - 1][0] + 60000;
+  }
+  return out.filter(c => c.close_t < endMs);
+}
+
+function zscores(closes) {
+  const z = new Array(closes.length).fill(0);
+  let s = 0, s2 = 0;
+  closes.forEach((c, i) => {
+    s += c; s2 += c * c;
+    if (i >= N) { s -= closes[i - N]; s2 -= closes[i - N] ** 2; }
+    if (i >= N - 1) { const m = s / N, v = Math.max(s2 / N - m * m, 0); z[i] = v > 0 ? (c - m) / Math.sqrt(v) : 0; }
+  });
+  return z;
+}
+
+function runStrategy(candles, ws, start = 10000) {
+  const closes = candles.map(c => c.c), z = zscores(closes), last = candles.length - 1, trades = [];
+  let cash = start, pos = null;
+  const close = (t, px) => { const gross = pos.size * px, fee = gross * FEE; Object.assign(pos, { sell_t: t, sell_px: px, sell_fee: fee, pnl: gross - fee - pos.cost }); trades.push(pos); cash += gross - fee; pos = null; };
+  for (let i = ws; i < last; i++) {
+    const nxt = candles[i + 1];
+    if (!pos) {
+      if (trades.length >= MIN_TRADES && cash > start + LOCK) break;
+      if (z[i] < -Z && i + 1 < last) {
+        const spend = cash * (trades.length < MIN_TRADES ? PROBE : 1), fee = spend * FEE / (1 + FEE);
+        pos = { buy_t: nxt.t, buy_px: nxt.o, size: (spend - fee) / nxt.o, cost: spend, buy_fee: fee, i };
+        cash -= spend;
+      }
+    } else {
+      const r = closes[i] / pos.buy_px - 1;
+      const locks = trades.length >= MIN_TRADES - 1 && cash + pos.size * closes[i] * (1 - FEE) > start + LOCK;
+      if (locks || r >= TP || r <= -SL || i - pos.i >= HOLD) close(nxt.t, nxt.o);
+    }
+  }
+  if (pos) close(candles[last].close_t + 1, candles[last].c);
+  return { cash, trades };
+}
+
+const fmt = ms => new Date(ms).toISOString().slice(0, 16).replace("T", " ");
+const usd = v => v.toLocaleString("en-US", { style: "currency", currency: "USD" });
+
+function chart(candles, trades) {
+  const w = 1000, h = 380, p = 50, ts = candles.map(c => c.t), ps = candles.map(c => c.c);
+  const t0 = ts[0], t1 = ts[ts.length - 1], lo = Math.min(...ps), hi = Math.max(...ps);
+  const x = t => p + (t - t0) / (t1 - t0) * (w - 2 * p), y = v => h - p - (v - lo) / (hi - lo) * (h - 2 * p);
+  const line = ts.map((t, i) => `${x(t).toFixed(1)},${y(ps[i]).toFixed(1)}`).join(" ");
+  const dots = trades.map(t => `<circle cx="${x(t.buy_t)}" cy="${y(t.buy_px)}" r="5" fill="var(--buy)"/><circle cx="${x(Math.min(t.sell_t, t1))}" cy="${y(t.sell_px)}" r="5" fill="var(--sell)"/>`).join("");
+  return `<svg viewBox="0 0 ${w} ${h}" font-size="13"><text x="${p}" y="28" fill="var(--fg)">BTC/USDT, last 24h</text>
+    <text x="${w - p}" y="28" text-anchor="end"><tspan fill="var(--buy)">● buy</tspan>  <tspan fill="var(--sell)">● sell</tspan></text>
+    <text x="${p - 6}" y="${y(hi) + 4}" text-anchor="end" fill="var(--muted)">${hi.toFixed(0)}</text>
+    <text x="${p - 6}" y="${y(lo) + 4}" text-anchor="end" fill="var(--muted)">${lo.toFixed(0)}</text>
+    <polyline points="${line}" fill="none" stroke="var(--accent)" stroke-width="1.2"/>${dots}</svg>`;
+}
+
+document.getElementById("go").onclick = async () => {
+  const btn = document.getElementById("go"), out = document.getElementById("out");
+  btn.disabled = true; btn.textContent = "Fetching prices…";
+  try {
+    const end = Math.floor(Date.now() / 60000) * 60000, start = end - 86400000;
+    const candles = await fetchCandles(start - WARMUP * 60000, end);
+    const ws = candles.findIndex(c => c.t >= start);
+    const { cash, trades } = runStrategy(candles, ws);
+    const profit = cash - 10000, bh = 10000 * (1 - FEE) ** 2 * candles[candles.length - 1].c / candles[ws].o;
+    const ok = cash > 10000 && trades.length >= 5;
+    out.innerHTML = `
+      <div class="verdict ${ok ? "pass" : "fail"}">${ok ? "PASS" : "FAIL"}: ${trades.length} trades, ${profit >= 0 ? "+" : ""}${usd(profit)} after fees, ends with 0 BTC</div>
+      <div style="color:var(--muted)">Window ${fmt(start)} → ${fmt(end)} UTC</div>
+      <div class="kpis">
+        <div class="kpi"><span>Final balance</span><b>${usd(cash)}</b></div>
+        <div class="kpi"><span>Profit</span><b>${(profit / 100).toFixed(3)}%</b></div>
+        <div class="kpi"><span>Trades</span><b>${trades.length}</b></div>
+        <div class="kpi"><span>Buy &amp; hold same 24h</span><b>${((bh - 10000) / 100).toFixed(3)}%</b></div>
+      </div>
+      ${chart(candles.slice(ws), trades)}
+      <div class="tbl"><table><tr><th>#</th><th>Buy time</th><th>Buy price</th><th>Sell time</th><th>Sell price</th><th>Size BTC</th><th>Fees</th><th>P&amp;L</th></tr>
+      ${trades.map((t, k) => `<tr><td>${k + 1}</td><td>${fmt(t.buy_t)}</td><td>${t.buy_px.toFixed(2)}</td><td>${fmt(t.sell_t)}</td><td>${t.sell_px.toFixed(2)}</td><td>${t.size.toFixed(6)}</td><td>${usd(t.buy_fee + t.sell_fee)}</td><td>${t.pnl >= 0 ? "+" : ""}${t.pnl.toFixed(2)}</td></tr>`).join("")}
+      </table></div>`;
+  } catch (e) {
+    out.innerHTML = `<p class="fail">Could not fetch prices: ${e.message}</p>`;
+  }
+  btn.disabled = false; btn.textContent = "Run again";
+};
+</script>
+</body>
+</html>

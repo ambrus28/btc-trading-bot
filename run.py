@@ -3,6 +3,7 @@ import time
 from datetime import datetime, timezone
 
 import strategy
+from chart import write_svg
 from data import fetch_candles
 
 WARMUP_MIN = 60
@@ -31,7 +32,9 @@ def main():
     print(f"Profit: ${profit:+,.2f} ({profit / 100:+.3f}%)")
     print(f"Buy & hold same 24h: ${bh:,.2f} ({(bh - 10000) / 100:+.3f}%)")
     ok = cash > 10000 and len(trades) >= 5
+    write_svg("results.svg", candles[ws:], trades, f"BTC/USDT {fmt(start)} -> {fmt(end)} UTC  |  {len(trades)} trades, {profit:+.2f} USD")
     print(f"\nRules check: profitable={cash > 10000}  >=5 trades={len(trades) >= 5}  flat=True  -> {'PASS' if ok else 'FAIL'}")
+    print("Chart written to results.svg")
 
 
 if __name__ == "__main__":

@@ -1,3 +1,4 @@
-research/history_90d.json
+research/*.json
 __pycache__/
 LOOM_SCRIPT.md
+results.svg

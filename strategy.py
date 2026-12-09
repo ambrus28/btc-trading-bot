@@ -10,14 +10,14 @@ Orders fill at the next candle's open, so a decision never uses a price it could
 """
 import math
 
-N = 20            # minutes in the rolling mean / std
+N = 10            # minutes in the rolling mean / std
 Z = 1.5           # buy when close < mean - Z * std
-TP = 0.003        # take profit +0.3%
-SL = 0.01         # stop loss -1%
-HOLD = 360        # max minutes in a trade
+TP = 0.004        # take profit +0.4%
+SL = 0.015        # stop loss -1.5%
+HOLD = 180        # max minutes in a trade
 PROBE = 0.01      # fraction of cash used for the first 5 trades
 MIN_TRADES = 5
-LOCK = 0.5        # stop for the day once balance > start + LOCK USD (and MIN_TRADES done)
+LOCK = 0.1        # stop for the day once balance > start + LOCK USD (and MIN_TRADES done)
 FEE = 0.001
 
 

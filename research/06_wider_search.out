@@ -1,0 +1,20 @@
+TRAIN pass=75% avg= -31.3 worst= -549.8 | TEST pass=85% avg= -77.6 worst=-1514.6 | {'n': 10, 'z': 1.5, 'tp': 0.004, 'sl': 0.015, 'hold': 180, 'probe': 0.01, 'target': 0.1, 'eqexit': True, 'trend': 0}
+TRAIN pass=74% avg= -32.0 worst= -633.2 | TEST pass=79% avg=-103.7 worst=-1827.2 | {'n': 10, 'z': 1.0, 'tp': 0.003, 'sl': 0.0075, 'hold': 360, 'probe': 0.01, 'target': 0.1, 'eqexit': True, 'trend': 0}
+TRAIN pass=74% avg= -34.7 worst= -527.9 | TEST pass=80% avg= -83.0 worst=-1823.8 | {'n': 10, 'z': 2.0, 'tp': 0.004, 'sl': 0.015, 'hold': 180, 'probe': 0.01, 'target': 0.1, 'eqexit': True, 'trend': 0}
+TRAIN pass=73% avg= -38.1 worst= -530.2 | TEST pass=84% avg= -60.4 worst=-1119.1 | {'n': 10, 'z': 2.0, 'tp': 0.004, 'sl': 0.0075, 'hold': 180, 'probe': 0.01, 'target': 0.1, 'eqexit': True, 'trend': 0}
+TRAIN pass=73% avg= -46.4 worst= -743.3 | TEST pass=82% avg=-111.7 worst=-2062.4 | {'n': 20, 'z': 1.0, 'tp': 0.004, 'sl': 0.0075, 'hold': 180, 'probe': 0.01, 'target': 0.1, 'eqexit': True, 'trend': 0}
+TRAIN pass=73% avg= -34.5 worst= -612.2 | TEST pass=77% avg=-102.0 worst=-1534.4 | {'n': 10, 'z': 2.0, 'tp': 0.004, 'sl': 0.01, 'hold': 180, 'probe': 0.01, 'target': 0.1, 'eqexit': True, 'trend': 0}
+TRAIN pass=73% avg= -48.2 worst= -701.4 | TEST pass=81% avg= -94.0 worst=-1923.0 | {'n': 20, 'z': 1.0, 'tp': 0.003, 'sl': 0.01, 'hold': 180, 'probe': 0.01, 'target': 0.1, 'eqexit': True, 'trend': 0}
+TRAIN pass=73% avg= -32.9 worst= -633.2 | TEST pass=78% avg=-111.9 worst=-1827.2 | {'n': 10, 'z': 1.0, 'tp': 0.003, 'sl': 0.0075, 'hold': 360, 'probe': 0.01, 'target': 0.5, 'eqexit': True, 'trend': 0}
+TRAIN pass=73% avg= -38.3 worst= -620.1 | TEST pass=84% avg= -83.8 worst=-1699.8 | {'n': 10, 'z': 1.5, 'tp': 0.004, 'sl': 0.01, 'hold': 180, 'probe': 0.01, 'target': 0.1, 'eqexit': True, 'trend': 0}
+TRAIN pass=72% avg= -47.6 worst= -699.8 | TEST pass=79% avg=-150.3 worst=-2249.0 | {'n': 10, 'z': 1.0, 'tp': 0.004, 'sl': 0.01, 'hold': 180, 'probe': 0.01, 'target': 0.1, 'eqexit': True, 'trend': 0}
+TRAIN pass=72% avg= -23.7 worst= -564.6 | TEST pass=88% avg= -76.2 worst=-1812.1 | {'n': 10, 'z': 1.5, 'tp': 0.003, 'sl': 0.01, 'hold': 360, 'probe': 0.01, 'target': 0.1, 'eqexit': True, 'trend': 0}
+TRAIN pass=72% avg= -28.8 worst= -510.0 | TEST pass=80% avg= -48.5 worst=-1051.8 | {'n': 40, 'z': 1.5, 'tp': 0.004, 'sl': 0.015, 'hold': 180, 'probe': 0.01, 'target': 0.1, 'eqexit': True, 'trend': 0}
+TRAIN pass=72% avg= -37.4 worst= -549.3 | TEST pass=85% avg= -38.3 worst=-1390.0 | {'n': 20, 'z': 1.5, 'tp': 0.004, 'sl': 0.015, 'hold': 180, 'probe': 0.01, 'target': 0.1, 'eqexit': True, 'trend': 0}
+TRAIN pass=72% avg= -37.5 worst= -757.3 | TEST pass=81% avg=-136.1 worst=-2412.3 | {'n': 40, 'z': 1.0, 'tp': 0.004, 'sl': 0.0075, 'hold': 180, 'probe': 0.01, 'target': 0.1, 'eqexit': True, 'trend': 0}
+TRAIN pass=72% avg= -41.0 worst= -617.4 | TEST pass=84% avg= -59.8 worst=-1662.0 | {'n': 20, 'z': 1.0, 'tp': 0.004, 'sl': 0.015, 'hold': 180, 'probe': 0.01, 'target': 0.1, 'eqexit': True, 'trend': 0}
+TRAIN pass=72% avg= -41.1 worst= -616.2 | TEST pass=83% avg= -87.4 worst=-1916.0 | {'n': 10, 'z': 1.0, 'tp': 0.004, 'sl': 0.015, 'hold': 180, 'probe': 0.01, 'target': 0.1, 'eqexit': True, 'trend': 0}
+TRAIN pass=72% avg= -43.7 worst= -669.5 | TEST pass=84% avg= -94.2 worst=-1748.7 | {'n': 10, 'z': 1.5, 'tp': 0.003, 'sl': 0.015, 'hold': 180, 'probe': 0.01, 'target': 0.1, 'eqexit': True, 'trend': 0}
+TRAIN pass=72% avg= -47.3 worst= -714.2 | TEST pass=78% avg=-101.4 worst=-1821.7 | {'n': 20, 'z': 1.0, 'tp': 0.004, 'sl': 0.01, 'hold': 180, 'probe': 0.01, 'target': 0.1, 'eqexit': True, 'trend': 0}
+TRAIN pass=72% avg= -48.6 worst= -712.1 | TEST pass=82% avg= -95.8 worst=-1812.3 | {'n': 10, 'z': 1.5, 'tp': 0.003, 'sl': 0.01, 'hold': 180, 'probe': 0.01, 'target': 0.1, 'eqexit': True, 'trend': 0}
+TRAIN pass=71% avg= -35.5 worst= -549.8 | TEST pass=84% avg= -78.9 worst=-1514.6 | {'n': 10, 'z': 1.5, 'tp': 0.004, 'sl': 0.015, 'hold': 180, 'probe': 0.01, 'target': 0.5, 'eqexit': True, 'trend': 0}
