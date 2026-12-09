@@ -1,0 +1,21 @@
+train windows 237 (B&H up 52%), test windows 113 (B&H up 37%)
+TRAIN pass=17% avg= -89.2 tr= 4.3 | TEST pass=17% avg=-280.6 tr= 9.4 | {'n': 60, 'reg': 'none', 'z': 2.5, 'tp': 0.003, 'sl': 0.02, 'hold': 720}
+TRAIN pass=16% avg=-100.1 tr= 4.3 | TEST pass=12% avg=-365.4 tr= 9.6 | {'n': 30, 'reg': 'none', 'z': 1.5, 'tp': 0.005, 'sl': 0.02, 'hold': 720}
+TRAIN pass=16% avg=-114.0 tr= 5.1 | TEST pass=9% avg=-375.8 tr=12.4 | {'n': 60, 'reg': 'none', 'z': 1.5, 'tp': 0.003, 'sl': 0.02, 'hold': 720}
+TRAIN pass=16% avg=-139.7 tr= 6.3 | TEST pass=15% avg=-305.0 tr= 9.4 | {'n': 30, 'reg': 'none', 'z': 2.0, 'tp': 0.008, 'sl': 0.02, 'hold': 240}
+TRAIN pass=16% avg=-117.6 tr= 5.5 | TEST pass=16% avg=-264.4 tr= 8.2 | {'n': 60, 'reg': 'none', 'z': 2.0, 'tp': 0.008, 'sl': 0.02, 'hold': 240}
+TRAIN pass=16% avg=-152.4 tr= 6.9 | TEST pass=10% avg=-381.2 tr=12.5 | {'n': 30, 'reg': 'none', 'z': 2.0, 'tp': 0.008, 'sl': 0.01, 'hold': 240}
+TRAIN pass=15% avg= -94.1 tr= 4.5 | TEST pass=15% avg=-321.0 tr=11.6 | {'n': 120, 'reg': 'none', 'z': 1.5, 'tp': 0.003, 'sl': 0.02, 'hold': 720}
+TRAIN pass=15% avg=-124.5 tr= 5.5 | TEST pass=7% avg=-386.6 tr=12.7 | {'n': 30, 'reg': 'none', 'z': 2.0, 'tp': 0.003, 'sl': 0.02, 'hold': 720}
+TRAIN pass=15% avg=-128.4 tr= 5.8 | TEST pass=5% avg=-491.4 tr=15.8 | {'n': 30, 'reg': 'none', 'z': 1.5, 'tp': 0.005, 'sl': 0.01, 'hold': 720}
+TRAIN pass=15% avg=-133.1 tr= 5.7 | TEST pass=17% avg=-248.8 tr= 8.4 | {'n': 30, 'reg': 'none', 'z': 2.5, 'tp': 0.008, 'sl': 0.02, 'hold': 240}
+TRAIN pass=15% avg=-145.4 tr= 6.6 | TEST pass=17% avg=-336.7 tr= 9.9 | {'n': 30, 'reg': 'none', 'z': 1.5, 'tp': 0.008, 'sl': 0.02, 'hold': 240}
+TRAIN pass=15% avg= -85.0 tr= 4.1 | TEST pass=18% avg=-259.9 tr= 9.1 | {'n': 120, 'reg': 'none', 'z': 2.0, 'tp': 0.003, 'sl': 0.02, 'hold': 720}
+TRAIN pass=15% avg= -99.8 tr= 4.7 | TEST pass=15% avg=-247.9 tr= 7.2 | {'n': 60, 'reg': 'none', 'z': 2.5, 'tp': 0.008, 'sl': 0.02, 'hold': 240}
+TRAIN pass=15% avg=-100.2 tr= 4.5 | TEST pass=10% avg=-199.0 tr= 6.5 | {'n': 30, 'reg': 'above240', 'z': 2.0, 'tp': 0.003, 'sl': 0.02, 'hold': 720}
+TRAIN pass=15% avg=-129.1 tr= 6.0 | TEST pass=15% avg=-285.8 tr=11.2 | {'n': 60, 'reg': 'none', 'z': 2.0, 'tp': 0.008, 'sl': 0.01, 'hold': 240}
+TRAIN pass=15% avg=-156.7 tr= 7.1 | TEST pass=9% avg=-454.6 tr=13.8 | {'n': 30, 'reg': 'none', 'z': 1.5, 'tp': 0.008, 'sl': 0.01, 'hold': 240}
+TRAIN pass=14% avg=-103.3 tr= 4.6 | TEST pass=10% avg=-325.1 tr=10.6 | {'n': 60, 'reg': 'none', 'z': 2.0, 'tp': 0.003, 'sl': 0.02, 'hold': 720}
+TRAIN pass=14% avg=-104.6 tr= 5.2 | TEST pass=12% avg=-275.6 tr= 9.2 | {'n': 60, 'reg': 'none', 'z': 2.5, 'tp': 0.008, 'sl': 0.01, 'hold': 240}
+TRAIN pass=14% avg=-129.9 tr= 6.0 | TEST pass=4% avg=-290.2 tr=10.1 | {'n': 30, 'reg': 'none', 'z': 3.0, 'tp': 0.005, 'sl': 0.01, 'hold': 240}
+TRAIN pass=14% avg=-155.3 tr= 7.6 | TEST pass=6% avg=-375.3 tr=16.4 | {'n': 60, 'reg': 'none', 'z': 2.0, 'tp': 0.008, 'sl': 0.005, 'hold': 240}

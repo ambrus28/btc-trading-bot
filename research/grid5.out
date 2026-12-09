@@ -1,0 +1,20 @@
+TRAIN pass=68% avg= -24.0 worst= -489.2 | TEST pass=85% avg= -75.2 worst=-2029.2 | {'n': 20, 'z': 1.0, 'tp': 0.003, 'sl': 0.01, 'hold': 360, 'probe': 0.01, 'target': 0.5, 'eqexit': True}
+TRAIN pass=66% avg= -12.5 worst= -511.2 | TEST pass=84% avg= -72.7 worst=-2029.2 | {'n': 20, 'z': 1.0, 'tp': 0.003, 'sl': 0.01, 'hold': 1440, 'probe': 0.01, 'target': 0.5, 'eqexit': True}
+TRAIN pass=65% avg= -15.5 worst= -511.2 | TEST pass=85% avg= -73.6 worst=-2029.2 | {'n': 20, 'z': 1.0, 'tp': 0.003, 'sl': 0.01, 'hold': 720, 'probe': 0.01, 'target': 0.5, 'eqexit': True}
+TRAIN pass=63% avg= -29.0 worst= -514.0 | TEST pass=86% avg= -49.7 worst=-1529.9 | {'n': 20, 'z': 1.5, 'tp': 0.003, 'sl': 0.01, 'hold': 360, 'probe': 0.01, 'target': 0.5, 'eqexit': True}
+TRAIN pass=62% avg= -32.9 worst= -588.2 | TEST pass=70% avg=-168.8 worst=-2200.3 | {'n': 60, 'z': 1.0, 'tp': 0.002, 'sl': 0.01, 'hold': 720, 'probe': 0.01, 'target': 0.5, 'eqexit': False}
+TRAIN pass=62% avg= -32.9 worst= -588.2 | TEST pass=70% avg=-168.8 worst=-2200.3 | {'n': 60, 'z': 1.0, 'tp': 0.002, 'sl': 0.01, 'hold': 720, 'probe': 0.01, 'target': 0.5, 'eqexit': True}
+TRAIN pass=61% avg= -31.7 worst= -748.1 | TEST pass=78% avg=-101.0 worst=-2029.2 | {'n': 20, 'z': 1.0, 'tp': 0.003, 'sl': 0.01, 'hold': 360, 'probe': 0.01, 'target': 0.5, 'eqexit': False}
+TRAIN pass=61% avg= -19.9 worst= -455.8 | TEST pass=87% avg= -39.4 worst=-1661.5 | {'n': 60, 'z': 1.5, 'tp': 0.003, 'sl': 0.01, 'hold': 360, 'probe': 0.01, 'target': 0.5, 'eqexit': True}
+TRAIN pass=60% avg= -27.9 worst= -489.6 | TEST pass=72% avg= -89.6 worst=-1673.1 | {'n': 20, 'z': 1.5, 'tp': 0.002, 'sl': 0.04, 'hold': 360, 'probe': 0.01, 'target': 0.5, 'eqexit': False}
+TRAIN pass=60% avg= -27.9 worst= -489.6 | TEST pass=72% avg= -89.6 worst=-1673.1 | {'n': 20, 'z': 1.5, 'tp': 0.002, 'sl': 0.04, 'hold': 360, 'probe': 0.01, 'target': 0.5, 'eqexit': True}
+TRAIN pass=60% avg= -31.3 worst= -673.6 | TEST pass=78% avg= -97.4 worst=-2029.2 | {'n': 20, 'z': 1.0, 'tp': 0.003, 'sl': 0.01, 'hold': 360, 'probe': 0.01, 'target': 5, 'eqexit': True}
+TRAIN pass=60% avg= -32.9 worst= -588.2 | TEST pass=70% avg=-168.8 worst=-2200.3 | {'n': 60, 'z': 1.0, 'tp': 0.002, 'sl': 0.01, 'hold': 1440, 'probe': 0.01, 'target': 0.5, 'eqexit': False}
+TRAIN pass=60% avg= -32.9 worst= -588.2 | TEST pass=70% avg=-168.8 worst=-2200.3 | {'n': 60, 'z': 1.0, 'tp': 0.002, 'sl': 0.01, 'hold': 1440, 'probe': 0.01, 'target': 0.5, 'eqexit': True}
+TRAIN pass=60% avg= -18.3 worst= -529.6 | TEST pass=78% avg= -79.7 worst=-1619.4 | {'n': 60, 'z': 1.0, 'tp': 0.003, 'sl': 0.01, 'hold': 360, 'probe': 0.01, 'target': 0.5, 'eqexit': True}
+TRAIN pass=60% avg= -40.5 worst= -588.2 | TEST pass=70% avg=-168.9 worst=-2200.3 | {'n': 60, 'z': 1.0, 'tp': 0.002, 'sl': 0.01, 'hold': 360, 'probe': 0.01, 'target': 0.5, 'eqexit': False}
+TRAIN pass=60% avg= -40.5 worst= -588.2 | TEST pass=70% avg=-168.9 worst=-2200.3 | {'n': 60, 'z': 1.0, 'tp': 0.002, 'sl': 0.01, 'hold': 360, 'probe': 0.01, 'target': 0.5, 'eqexit': True}
+TRAIN pass=60% avg= -46.1 worst= -634.0 | TEST pass=78% avg= -96.7 worst=-1697.4 | {'n': 20, 'z': 1.5, 'tp': 0.002, 'sl': 0.01, 'hold': 360, 'probe': 0.01, 'target': 0.5, 'eqexit': False}
+TRAIN pass=60% avg= -46.1 worst= -634.0 | TEST pass=78% avg= -96.7 worst=-1697.4 | {'n': 20, 'z': 1.5, 'tp': 0.002, 'sl': 0.01, 'hold': 360, 'probe': 0.01, 'target': 0.5, 'eqexit': True}
+TRAIN pass=59% avg= -28.6 worst= -471.8 | TEST pass=74% avg= -50.2 worst=-1096.5 | {'n': 20, 'z': 1.5, 'tp': 0.002, 'sl': 1.0, 'hold': 360, 'probe': 0.01, 'target': 0.5, 'eqexit': False}
+TRAIN pass=59% avg= -28.6 worst= -471.8 | TEST pass=74% avg= -50.2 worst=-1096.5 | {'n': 20, 'z': 1.5, 'tp': 0.002, 'sl': 1.0, 'hold': 360, 'probe': 0.01, 'target': 0.5, 'eqexit': True}

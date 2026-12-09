@@ -1,0 +1,21 @@
+train 237 (B&H up 52%) test 116 (B&H up 39%)
+TRAIN pass=18% avg=-106.9 tr= 5.6 | TEST pass=21% avg=-205.3 tr= 8.4 | breakout n=30 buf=0.0 {'tp': 0.005, 'sl': 0.02, 'hold': 360, 'trail': 0}
+TRAIN pass=18% avg=-102.2 tr= 5.5 | TEST pass=18% avg=-226.8 tr= 9.3 | meanrev n=60 z=2.0 {'tp': 0.003, 'sl': 0.02, 'hold': 360, 'trail': 0}
+TRAIN pass=17% avg=-114.6 tr= 5.2 | TEST pass=16% avg=-278.9 tr= 8.9 | meanrev n=20 z=2.0 {'tp': 0.005, 'sl': 0.02, 'hold': 360, 'trail': 0}
+TRAIN pass=16% avg= -85.6 tr= 4.6 | TEST pass=21% avg=-219.3 tr= 7.5 | meanrev n=60 z=2.0 {'tp': 0.005, 'sl': 0.02, 'hold': 360, 'trail': 0}
+TRAIN pass=16% avg=-122.4 tr= 6.6 | TEST pass=14% avg=-308.3 tr=13.7 | meanrev n=60 z=2.0 {'tp': 0.005, 'sl': 0.006, 'hold': 360, 'trail': 0}
+TRAIN pass=16% avg=-130.2 tr= 6.2 | TEST pass=9% avg=-351.2 tr=12.3 | meanrev n=20 z=2.0 {'tp': 0.005, 'sl': 0.01, 'hold': 360, 'trail': 0}
+TRAIN pass=16% avg= -97.5 tr= 4.9 | TEST pass=18% avg=-272.5 tr= 8.9 | meanrev n=60 z=1.5 {'tp': 0.005, 'sl': 0.02, 'hold': 360, 'trail': 0}
+TRAIN pass=16% avg= -99.2 tr= 5.0 | TEST pass=20% avg=-178.3 tr= 6.8 | trendbreak n=30 buf=0.0 {'tp': 0.005, 'sl': 0.02, 'hold': 360, 'trail': 0}
+TRAIN pass=16% avg=-114.2 tr= 6.0 | TEST pass=9% avg=-314.1 tr=11.4 | meanrev n=60 z=1.5 {'tp': 0.003, 'sl': 0.02, 'hold': 360, 'trail': 0}
+TRAIN pass=16% avg= -86.8 tr= 4.4 | TEST pass=25% avg=-177.0 tr= 7.1 | meanrev n=60 z=2.5 {'tp': 0.003, 'sl': 0.02, 'hold': 360, 'trail': 0}
+TRAIN pass=16% avg=-109.6 tr= 5.9 | TEST pass=10% avg=-229.4 tr= 9.6 | trendbreak n=30 buf=0.0 {'tp': 0.005, 'sl': 0.006, 'hold': 360, 'trail': 0}
+TRAIN pass=16% avg=-122.1 tr= 5.6 | TEST pass=13% avg=-327.8 tr=10.3 | meanrev n=20 z=1.5 {'tp': 0.005, 'sl': 0.02, 'hold': 360, 'trail': 0}
+TRAIN pass=16% avg=-138.7 tr= 7.3 | TEST pass=7% avg=-406.4 tr=17.7 | meanrev n=60 z=1.5 {'tp': 0.005, 'sl': 0.006, 'hold': 360, 'trail': 0}
+TRAIN pass=15% avg= -87.4 tr= 4.7 | TEST pass=17% avg=-139.5 tr= 5.2 | trenddip n=20 z=2.0 {'tp': 0.003, 'sl': 0.02, 'hold': 360, 'trail': 0}
+TRAIN pass=15% avg= -97.7 tr= 5.3 | TEST pass=16% avg=-267.1 tr=10.7 | meanrev n=60 z=2.0 {'tp': 0.005, 'sl': 0.01, 'hold': 360, 'trail': 0}
+TRAIN pass=15% avg=-113.9 tr= 5.8 | TEST pass=15% avg=-341.0 tr=12.8 | meanrev n=60 z=1.5 {'tp': 0.005, 'sl': 0.01, 'hold': 360, 'trail': 0}
+TRAIN pass=15% avg=-129.5 tr= 7.0 | TEST pass=11% avg=-309.8 tr=13.0 | breakout n=30 buf=0.0 {'tp': 0.005, 'sl': 0.006, 'hold': 360, 'trail': 0}
+TRAIN pass=15% avg= -95.5 tr= 5.1 | TEST pass=17% avg=-258.9 tr= 9.7 | meanrev n=120 z=1.5 {'tp': 0.003, 'sl': 0.02, 'hold': 360, 'trail': 0}
+TRAIN pass=15% avg=-130.4 tr= 6.5 | TEST pass=12% avg=-302.8 tr=11.0 | meanrev n=20 z=2.0 {'tp': 0.003, 'sl': 0.02, 'hold': 360, 'trail': 0}
+TRAIN pass=14% avg= -83.2 tr= 4.5 | TEST pass=14% avg=-224.9 tr= 7.6 | meanrev n=120 z=2.0 {'tp': 0.003, 'sl': 0.02, 'hold': 360, 'trail': 0}
