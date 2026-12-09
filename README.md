@@ -7,7 +7,7 @@ Replays the last 24 hours of BTC/USDT 1-minute candles (Binance public API, no k
 Prerequisite: Python 3.9 or newer (the one that ships with macOS works). No packages to install.
 
 ```bash
-git clone <repo-url> && cd btc-trading-bot
+git clone https://github.com/ambrus28/btc-trading-bot.git && cd btc-trading-bot
 python3 run.py
 ```
 
