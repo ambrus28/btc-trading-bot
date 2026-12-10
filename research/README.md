@@ -11,4 +11,5 @@ A window "passes" if it ends above 10,000 USD with at least 5 trades. From 03 on
 | 03 | `03_walkforward_90d.py` | Does 01 hold up on 90 days with a holdout? | No: ~18% train, ~21% test. |
 | 04 | `04_profit_lock.py` | Probe trades + stop for the day once ahead? | Yes: ~55-60% train, 72-82% test. |
 | 05 | `05_equity_exit.py` | Also sell the moment the day is in profit? | Yes: 63-68% train, 84-87% test. |
-| 06 | `06_wider_search.py` | Wider search incl. a trend filter on full-size trades | ~75% train, ~85% test. Trend filter never helped. Final settings come from here. |
+| 06 | `06_wider_search.py` | Wider search incl. a trend filter on full-size trades | ~75% train, ~85% test. Trend filter never helped. |
+| 07 | `07_probe_and_size.py` | Tinier probes, lock at any profit, half size after probes? | Similar pass rate (76% train, 89% test) with 3x smaller worst day. Final settings come from here. |

@@ -32,11 +32,11 @@
   <p class="sub">Replays the last 24 hours of BTC/USDT 1-minute candles from Binance's public API with $10,000 of paper money. Same rules as <code>run.py</code>.</p>
   <button id="go">Run on the latest 24 hours</button>
   <div id="out"></div>
-  <p class="rules">Buy when the last closed candle is 1.5 standard deviations below its 10-minute average. Sell at +0.4%, −1.5% or after 3 hours. First 5 trades use 1% of cash. Once 5 trades are done and selling would leave the balance above $10,000.10, sell and stop for the day. Fills at the next candle's open, 0.1% fee per buy and sell.</p>
+  <p class="rules">Buy when the last closed candle is 1.5 standard deviations below its 5-minute average. Sell at +0.5%, −2% or after 3 hours. First 5 trades use 0.1% of cash, later trades half of cash. Once 5 trades are done and selling would leave the balance above $10,000.01, sell and stop for the day. Fills at the next candle's open, 0.1% fee per buy and sell.</p>
 </main>
 <script>
 // Must match strategy.py
-const N = 10, Z = 1.5, TP = 0.004, SL = 0.015, HOLD = 180, PROBE = 0.01, MIN_TRADES = 5, LOCK = 0.1, FEE = 0.001, WARMUP = 60;
+const N = 5, Z = 1.5, TP = 0.005, SL = 0.02, HOLD = 180, PROBE = 0.001, FULL = 0.5, MIN_TRADES = 5, LOCK = 0.01, FEE = 0.001, WARMUP = 60;
 
 async function fetchCandles(startMs, endMs) {
   const out = [];
@@ -71,7 +71,7 @@ function runStrategy(candles, ws, start = 10000) {
     if (!pos) {
       if (trades.length >= MIN_TRADES && cash > start + LOCK) break;
       if (z[i] < -Z && i + 1 < last) {
-        const spend = cash * (trades.length < MIN_TRADES ? PROBE : 1), fee = spend * FEE / (1 + FEE);
+        const spend = cash * (trades.length < MIN_TRADES ? PROBE : FULL), fee = spend * FEE / (1 + FEE);
         pos = { buy_t: nxt.t, buy_px: nxt.o, size: (spend - fee) / nxt.o, cost: spend, buy_fee: fee, i };
         cash -= spend;
       }

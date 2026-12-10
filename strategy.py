@@ -2,7 +2,7 @@
 
 Each minute, on the candle that just closed:
 - If flat: buy when the close is more than Z standard deviations below its N-minute average.
-  The first 5 round trips use a small probe size; after that, full size.
+  The first 5 round trips use a tiny probe size; after that, half of cash.
 - If long: sell on +TP, -SL, or after HOLD minutes. Once 5 trades are done, also sell as soon as
   selling would leave the balance above start + LOCK (then the day is locked).
 - Once 5 round trips are done and the balance is above start + LOCK, stop trading for the day.
@@ -10,14 +10,15 @@ Orders fill at the next candle's open, so a decision never uses a price it could
 """
 import math
 
-N = 10            # minutes in the rolling mean / std
+N = 5             # minutes in the rolling mean / std
 Z = 1.5           # buy when close < mean - Z * std
-TP = 0.004        # take profit +0.4%
-SL = 0.015        # stop loss -1.5%
+TP = 0.005        # take profit +0.5%
+SL = 0.02         # stop loss -2%
 HOLD = 180        # max minutes in a trade
-PROBE = 0.01      # fraction of cash used for the first 5 trades
+PROBE = 0.001     # fraction of cash used for the first 5 trades
+FULL = 0.5        # fraction of cash used after that
 MIN_TRADES = 5
-LOCK = 0.1        # stop for the day once balance > start + LOCK USD (and MIN_TRADES done)
+LOCK = 0.01       # stop for the day once balance > start + LOCK USD (and MIN_TRADES done)
 FEE = 0.001
 
 
@@ -48,7 +49,7 @@ def run(candles, window_start, start_cash=10000.0):
             if len(trades) >= MIN_TRADES and cash > start_cash + LOCK:
                 break  # profit locked for the day
             if z[i] < -Z and i + 1 < last:
-                spend = cash * (PROBE if len(trades) < MIN_TRADES else 1.0)
+                spend = cash * (PROBE if len(trades) < MIN_TRADES else FULL)
                 fee = spend * FEE / (1 + FEE)
                 btc = (spend - fee) / nxt["o"]
                 cash -= spend

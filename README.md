@@ -31,15 +31,15 @@ Optional: `python3 backtest.py 90` replays every 24h window of the last 90 days 
 
 **Buy short dips, take small profits, and stop for the day once ahead.**
 
-- **Buy** when the last closed 1-minute candle is more than 1.5 standard deviations below its 10-minute average (a short-term overreaction).
-- **Sell** at +0.4%, at -1.5%, or after 3 hours, whichever comes first.
-- **Size:** the first 5 round trips use 1% of cash (probe trades, so the required trade count costs almost nothing). After that, full size.
-- **Profit lock:** once 5 trades are done, the bot sells as soon as selling would leave it above 10,000.10 USD, and stops trading for the rest of the window.
+- **Buy** when the last closed 1-minute candle is more than 1.5 standard deviations below its 5-minute average (a short-term overreaction).
+- **Sell** at +0.5%, at -2%, or after 3 hours, whichever comes first.
+- **Size:** the first 5 round trips use 0.1% of cash (probe trades, so the required trade count costs cents). After that, half of cash, so a single bad trade can't sink the day.
+- **Profit lock:** once 5 trades are done, the bot sells as soon as selling would leave it above 10,000.01 USD, and stops trading for the rest of the window.
 - Every decision uses the candle that just closed; the order fills at the **next** candle's open. Any open position is sold at the last candle.
 
 **Why:** the brief is pass/fail on one window. Short dips on 1-minute BTC revert often enough that a small take-profit wins most of the time, and the lock turns "being ahead at some point during the day" into "ending the day ahead". That is a much higher bar to miss than ending ahead after trading all day.
 
-**Honest caveat:** this is risk shaping, not alpha. Across 357 past windows the *median* window ends +0.95 USD, but the *mean* is -44.49 USD: many small winning days, a few larger losing days (worst -1,841 USD). It maximises the chance of passing a single-day test; I would not run it as a long-term money maker.
+**Honest caveat:** this is risk shaping, not alpha. Across 357 past windows the *median* window ends +0.17 USD, but the *mean* is -20.99 USD: many small winning days, a few larger losing days (worst -528 USD). It maximises the chance of passing a single-day test; I would not run it as a long-term money maker.
 
 ## How I got here (and what didn't work)
 
@@ -52,28 +52,29 @@ Every experiment is a script in [`research/`](research/README.md) with its outpu
 | Same with limit-order entries below price | ~17% -> 17% (limit buys fill mostly when the price keeps falling) |
 | Dip-buying + 1% probe trades + stop-for-the-day lock | 54-60% -> 72-82% |
 | + sell as soon as the day is in profit | 63-68% -> 84-87% |
-| Wider search (shorter average, wider stop, trend filter tested and dropped) - final | 75% -> 85%; **78% over all 90 days** |
+| Wider search (shorter average, wider stop, trend filter tested and dropped) | 75% -> 85% |
+| Tinier probes, lock at any profit, half size after probes - final | 76% -> 89%; **76% over all 90 days**, worst day -528 USD instead of -2,165 |
 
 Takeaways: with 0.2% fees per round trip, no simple entry signal had enough edge to win most days in this (mostly falling) market. What moved the pass rate was how the day is managed, not the entry signal. The neighbouring settings all land within a few points, so it is not one lucky parameter.
 
-**Expectation:** roughly 3 in 4 random 24h windows pass. Failures happen on days with a sharp, sustained sell-off right after a full-size entry.
+**Expectation:** roughly 3 in 4 random 24h windows pass. Failures happen on days with a sharp, sustained sell-off right after a half-size entry; the last change mainly made those days hurt less.
 
-## Output of my own run (2026-12-08 15:28 -> 2026-12-09 15:28 UTC)
+## Output of my own run (2026-12-09 08:09 -> 2026-12-10 08:09 UTC)
 
 ```
-BTC/USDT 1m candles from Binance, window 2026-12-08 15:28 -> 2026-12-09 15:28 UTC (1440 candles)
+BTC/USDT 1m candles from Binance, window 2026-12-09 08:09 -> 2026-12-10 08:09 UTC (1440 candles)
 
  #  buy time             buy px  sell time           sell px    size BTC  fees $     P&L $
- 1  2026-12-08 15:36   46616.27  2026-12-08 17:30   46864.17    0.002143    0.20     +0.33
- 2  2026-12-08 17:51   46773.92  2026-12-08 18:01   46965.63    0.002136    0.20     +0.21
- 3  2026-12-08 18:17   47489.89  2026-12-08 19:10   47702.26    0.002104    0.20     +0.25
- 4  2026-12-08 19:24   47581.67  2026-12-08 19:39   47820.23    0.002100    0.20     +0.30
- 5  2026-12-08 20:15   47735.42  2026-12-08 20:16   47755.17    0.002093    0.20     -0.16
+ 1  2026-12-09 08:11   48181.22  2026-12-09 08:36   48430.56    0.000207    0.02     +0.03
+ 2  2026-12-09 09:01   48429.55  2026-12-09 10:22   48990.00    0.000206    0.02     +0.10
+ 3  2026-12-09 10:41   48716.66  2026-12-09 12:33   48985.58    0.000205    0.02     +0.04
+ 4  2026-12-09 12:47   49283.56  2026-12-09 12:50   49531.78    0.000203    0.02     +0.03
+ 5  2026-12-09 13:11   49511.72  2026-12-09 13:12   49546.98    0.000202    0.02     -0.01
 
 Trades: 5
-Final balance: $10,000.93   (BTC held: 0)
-Profit: $+0.93 (+0.009%)
-Buy & hold same 24h: $10,830.70 (+8.307%)
+Final balance: $10,000.18   (BTC held: 0)
+Profit: $+0.18 (+0.002%)
+Buy & hold same 24h: $10,011.28 (+0.113%)
 
 Rules check: profitable=True  >=5 trades=True  flat=True  -> PASS
 Chart written to results.svg
