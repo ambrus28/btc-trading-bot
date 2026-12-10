@@ -14,9 +14,9 @@ I'm not a trader. I work in growth and marketing analytics, so I treated this li
 
 ## Run it
 
-**One button:** open the hosted page (see the link at the top of the repo) and press *Run on the latest 24 hours*. It runs the same rules in your browser on live Binance data.
+**One button:** open **https://ambrus28.github.io/btc-trading-bot/** and press *Run on the latest 24 hours*. It runs the same rules in your browser on live Binance data.
 
-Prerequisite: Python 3.9 or newer (the one that ships with macOS works). No packages to install.
+**Terminal:** the only prerequisite is Python 3.9 or newer, with no packages to install. On a fresh Mac, the first `python3` command offers to install Apple's Command Line Tools, which include Python 3.9; accept that once. Tested from a fresh clone on macOS with the system Python 3.9.6.
 
 ```bash
 git clone https://github.com/ambrus28/btc-trading-bot.git && cd btc-trading-bot
