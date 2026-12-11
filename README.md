@@ -57,7 +57,7 @@ Every experiment is a script in [`research/`](research/README.md) with its outpu
 
 Takeaways: with 0.2% fees per round trip, no simple entry signal had enough edge to win most days in this (mostly falling) market. What moved the pass rate was how the day is managed, not the entry signal. The neighbouring settings all land within a few points, so it is not one lucky parameter.
 
-**Expectation:** roughly 3 in 4 random 24h windows pass. Failures happen on days with a sharp, sustained sell-off right after a half-size entry; the last change mainly made those days hurt less.
+**Expectation:** roughly 3 in 4 random 24h windows pass. I also tried rules aimed specifically at slow, steady declines (experiment 08): none raised the pass rate, so I left the strategy unchanged rather than tune it to one bad day. Failures happen on days with a sharp, sustained sell-off right after a half-size entry; the last change mainly made those days hurt less.
 
 ## Output of my own run (2026-12-09 08:09 -> 2026-12-10 08:09 UTC)
 

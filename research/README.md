@@ -13,3 +13,4 @@ A window "passes" if it ends above 10,000 USD with at least 5 trades. From 03 on
 | 05 | `05_equity_exit.py` | Also sell the moment the day is in profit? | Yes: 63-68% train, 84-87% test. |
 | 06 | `06_wider_search.py` | Wider search incl. a trend filter on full-size trades | ~75% train, ~85% test. Trend filter never helped. |
 | 07 | `07_probe_and_size.py` | Tinier probes, lock at any profit, half size after probes? | Similar pass rate (76% train, 89% test) with 3x smaller worst day. Final settings come from here. |
+| 08 | `08_slow_decline.py` | Can a general rule rescue slow-decline days (cooldown after a loss, bounce confirmation, shorter time limit)? | No pass-rate gain. A 60-min cooldown halves the worst unseen day but passes the same days; shorter time limits and bounce confirmation are worse. Not adopted: it didn't improve the pass rate, and it still failed the slow-decline day (2026-12-11) that prompted it. |
